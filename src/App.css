@@ -1,0 +1,301 @@
+/* =========================
+   Global Styles
+========================= */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+
+/* =========================
+   Main App
+========================= */
+
+.app {
+    min-height: 100vh;
+    background: #f4f4f4;
+    color: red;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+
+/* Dark mode */
+
+.app.dark {
+    background: #121212;
+    color: #d43535;
+}
+
+
+/* =========================
+   Navbar
+========================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #7b1113;
+    color: white;
+}
+
+.navbar h2 {
+    margin: 0;
+    color: white;
+}
+
+.navbar button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    background: white;
+    color: #7b1113;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.navbar button:hover {
+    background: #eeeeee;
+}
+
+
+/* =========================
+   Container
+========================= */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.container h1 {
+    margin-bottom: 5px;
+    color: red;
+}
+
+.container>p {
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   Search
+========================= */
+
+.search {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+    outline: none;
+}
+
+.search:focus {
+    border-color: #7b1113;
+    box-shadow: 0 0 0 2px rgba(123, 17, 19, 0.15);
+}
+
+
+/* Dark mode search */
+
+.dark .search {
+    background: #1f1f1f;
+    color: white;
+    border-color: #555;
+}
+
+.dark .search::placeholder {
+    color: #aaa;
+}
+
+
+/* =========================
+   Category Filters
+========================= */
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filters button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    background: #e5e5e5;
+    color: #222;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.filters button:hover {
+    background: #d0d0d0;
+}
+
+.filters button.active {
+    background: #7b1113;
+    color: white;
+}
+
+
+/* Dark mode filter buttons */
+
+.dark .filters button {
+    background: #2a2a2a;
+    color: white;
+}
+
+.dark .filters button:hover {
+    background: #3a3a3a;
+}
+
+.dark .filters button.active {
+    background: #a51d21;
+    color: white;
+}
+
+
+/* =========================
+   News Grid
+========================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat( auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+
+/* =========================
+   News Card
+========================= */
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Dark mode card */
+
+.dark .card {
+    background: #1f1f1f;
+    color: white;
+}
+
+
+/* =========================
+   Card Content
+========================= */
+
+.card-content {
+    padding: 15px;
+}
+
+.card-content span {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #7b1113;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.dark .card-content span {
+    color: #ff6b6b;
+}
+
+.card-content h3 {
+    margin: 5px 0 10px;
+    font-size: 20px;
+}
+
+.card-content p {
+    margin: 0 0 12px;
+    line-height: 1.5;
+    color: #555;
+}
+
+.dark .card-content p {
+    color: #ccc;
+}
+
+.card-content small {
+    color: #777;
+}
+
+.dark .card-content small {
+    color: #aaa;
+}
+
+
+/* =========================
+   Card Image
+========================= */
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* =========================
+   No Results
+========================= */
+
+.grid>p {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 30px;
+    color: #666;
+}
+
+.dark .grid>p {
+    color: #bbb;
+}
+
+
+/* =========================
+   Mobile Responsive
+========================= */
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 12px 15px;
+    }
+    .navbar h2 {
+        font-size: 20px;
+    }
+    .navbar button {
+        padding: 7px 10px;
+    }
+    .container {
+        padding: 15px;
+    }
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .card img {
+        height: 180px;
+    }
+}
